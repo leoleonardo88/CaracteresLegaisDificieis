@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>+500 Caracteres Invisíveis e Especiais</title>
+
+<style>
+body{
+font-family:Arial;
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+h1{
+margin-bottom:10px;
+}
+
+#search{
+padding:10px;
+width:80%;
+max-width:400px;
+border-radius:10px;
+border:none;
+margin-bottom:20px;
+font-size:16px;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(90px,1fr));
+gap:10px;
+max-width:900px;
+margin:auto;
+}
+
+.char{
+background:#1e1e1e;
+padding:15px;
+border-radius:10px;
+cursor:pointer;
+font-size:22px;
+transition:0.2s;
+}
+
+.char:hover{
+background:#333;
+transform:scale(1.1);
+}
+
+button{
+margin-top:10px;
+padding:10px 20px;
+border:none;
+border-radius:8px;
+background:#007aff;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Caracteres Invisíveis e Especiais</h1>
+<p>Toque em um caractere para copiar</p>
+
+<input id="search" placeholder="Pesquisar símbolo..." onkeyup="buscar()">
+
+<div class="container" id="chars"></div>
+
+<script>
+
+const caracteres = [
+
+"ㅤ","‎","‏","⁠","⁡","⁢","⁣","⁤","﻿",
+" "," "," "," "," "," "," "," "," "," "," ",
+
+"𖤐","𖤓","𖤍","𖤏","𖤛","𖤜","𖤝","𖤞","𖤟","𖤠",
+"𖤡","𖤢","𖤣","𖤤","𖤥","𖤦","𖤧","𖤨","𖤩","𖤪",
+
+"✦","✧","✩","✪","✫","✬","✭","✮","✯","✰",
+"❂","❈","❉","❊","❋","✵","✶","✷","✸","✹",
+
+"₪","ৡ","۝","௵","෴","߷","߹","߸","ߺ","߻",
+"߼","߽","߾","߿","ᱺ","ᱻ","ᱹ","ᱸ","ᱷ","ᱶ",
+
+"Æ","Ø","Ð","Þ","Ł","Ħ","Ƶ","Ʒ","Ƹ","ƹ",
+"ƺ","Ȝ","Ȣ","ȣ","Ʌ","Ɇ","Ɏ","Ɍ","Ɋ","Ɂ",
+
+"★","☆","✪","✯","✰","✦","✧","✵","✶","✷",
+"✸","✹","✺","✻","✼","✽","✾","✿","❀","❁",
+"❂","❃","❄","❅","❆","❇","❈","❉","❊","❋",
+
+"☀","☁","☂","☃","☄","★","☆","☇","☈","☉",
+"☊","☋","☌","☍","☎","☏","☐","☑","☒","☓",
+
+"♠","♣","♥","♦","♤","♧","♡","♢",
+"♔","♕","♖","♗","♘","♙",
+"♚","♛","♜","♝","♞","♟"
+
+];
+
+const container = document.getElementById("chars");
+
+function mostrar(lista){
+
+container.innerHTML="";
+
+lista.forEach(c=>{
+let div=document.createElement("div");
+div.className="char";
+div.textContent=c;
+
+div.onclick=()=>{
+navigator.clipboard.writeText(c);
+alert("Copiado: "+c);
+}
+
+container.appendChild(div);
+
+});
+
+}
+
+function buscar(){
+
+let termo=document.getElementById("search").value;
+
+let filtrado = caracteres.filter(c=>c.includes(termo));
+
+mostrar(filtrado);
+
+}
+
+mostrar(caracteres);
+
+</script>
+
+</body>
+</html>
